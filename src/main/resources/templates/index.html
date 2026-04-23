@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAES | Inicio</title>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <link rel="stylesheet" href="/plugins/fontawesome-free/css/all.min.css">
+  <link rel="stylesheet" href="/dist/css/adminlte.min.css">
+</head>
+<body class="hold-transition layout-top-nav">
+<div class="wrapper">
+
+  <div class="content-wrapper">
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>Sistema de Administración Escolar</h1>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content">
+      <div class="container-fluid">  <!-- ← CAMBIO: de "container" a "container-fluid" -->
+        <div class="row d-flex align-items-stretch">
+
+          <div class="col-md-4 d-flex">
+            <div class="card card-primary card-outline h-100 w-100">
+              <div class="card-body box-profile d-flex flex-column justify-content-between">
+
+                <div>
+                  <div class="text-center">
+                    <img class="profile-user-img img-fluid img-circle"
+                         src="/dist/img/usuario.jpeg"
+                         alt="User profile picture">
+                  </div>
+
+                  <h3 class="profile-username text-center"
+                      th:text="${session.usuario != null ? session.usuario.nombre : 'Usuario'}">
+                    Nombre Usuario
+                  </h3>
+
+                  <p class="text-muted text-center">Usuario Activo</p>
+                </div>
+
+                <div class="my-auto">
+                  <ul class="list-group list-group-unbordered mb-3">
+                    <li class="list-group-item">
+                      <b>Estado</b> <a class="float-right text-success">Conectado</a>
+                    </li>
+                  </ul>
+                </div>
+
+                <div>
+                  <a th:href="@{/auth/logout}" class="btn btn-danger btn-block">
+                    <i class="fas fa-sign-out-alt mr-2"></i><b>Cerrar Sesión</b>
+                  </a>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-8 d-flex">
+            <div class="card h-100 w-100">
+
+              <div class="card card-outline card-info m-0 border-bottom-0" style="border-radius: .25rem .25rem 0 0;">
+                <div class="card-header">
+                  <h3 class="card-title text-bold">Información de Inicio</h3>
+                </div>
+                <div class="card-body position-relative">
+                  <div>
+                    <div>
+                      SAES
+                    </div>
+                  </div>
+                  <p>Bienvenido al Sistema de Administración Escolar (SAES). Utilice los accesos rápidos para navegar entre los módulos.</p>
+                </div>
+              </div>
+
+              <div class="card-header border-top">
+                <h3 class="card-title">Accesos Rápidos</h3>
+              </div>
+              <div class="card-body">
+
+                <div class="row text-center d-flex align-items-center">
+                  <div class="col-sm-4">
+                    <a href="/maestros" class="btn btn-app btn-block bg-primary" style="height: 230px; padding-top: 80px;">
+                      <i class="fas fa-user-tie" style="font-size: 35px;"></i>
+                      <span style="font-size: 1.2rem; display: block; margin-top: 5px;">Maestros</span>
+                    </a>
+                  </div>
+
+                  <div class="col-sm-4">
+                    <a href="/materias" class="btn btn-app btn-block bg-success" style="height: 230px; padding-top: 80px;">
+                      <i class="fas fa-book" style="font-size: 35px;"></i>
+                      <span style="font-size: 1.2rem; display: block; margin-top: 5px;">Materias</span>
+                    </a>
+                  </div>
+
+                  <div class="col-sm-4">
+                    <a href="/estadisticas" class="btn btn-app btn-block bg-info" style="height: 230px; padding-top: 80px;">
+                      <i class="fas fa-chart-pie" style="font-size: 35px;"></i>
+                      <span style="font-size: 1.2rem; display: block; margin-top: 5px;">Estadísticas</span>
+                    </a>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </div>
+
+</div>
+
+<script src="/plugins/jquery/jquery.min.js"></script>
+<script src="/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/dist/js/adminlte.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Listado - Materias</title>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <link rel="stylesheet" href="/plugins/fontawesome-free/css/all.min.css">
+  <link rel="stylesheet" href="/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
+  <link rel="stylesheet" href="/plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
+  <link rel="stylesheet" href="/plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
+  <link rel="stylesheet" href="/dist/css/adminlte.min.css">
+</head>
+<body class="hold-transition layout-top-nav">
+<div class="wrapper">
+
+  <div class="content-wrapper">
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>Materias</h1>
+          </div>
+        </div>
+      </div></section>
+
+
+
+    <section class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header row justify-content-between align-items-center" style="width: 100%;">
+
+                <div class="text-left mr-auto" th:if="${session.usuario != null}">
+                  <div class="info">
+                    <a href="#" class="d-block">
+                      <i class="fas fa-user mr-2"></i>
+                      <span th:text="${session.usuario.nombre}">Usuario Gp</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="card-tools">
+                  <a th:href="@{/auth/}" class="btn btn-primary btn-sm">
+                    <i class="fas fa-home"></i> Inicio
+                  </a>
+                  <a th:href="@{/materias/nuevo}" class="btn btn-success btn-sm">
+                    <i class="fas fa-plus"></i> Agregar Materia
+                  </a>
+                </div>
+
+              </div>
+              <div class="card-body">
+                <table id="example2" class="table table-bordered table-hover">
+                  <thead>
+                  <tr>
+                    <th>ID Materia</th>
+                    <th>Nombre</th>
+                    <th>Semestre</th>
+                    <th>ID Maestro</th>
+                    <th>Acciones</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                  <tr th:each="materia : ${materias}">
+                    <td th:text="${materia.idMateria}"></td>
+                    <td th:text="${materia.nombreMateria}"></td>
+                    <td th:text="${materia.semestre}"></td>
+                    <td th:text="${materia.idMaestro}"></td>
+                    <td>
+                      <a th:href="@{/materias/actualizar/{id}(id=${materia.idMateria})}" class="btn btn-sm btn-info">
+                        <i class="fas fa-edit"></i> Editar
+                      </a>
+                      <a th:href="@{/materias/eliminar/{id}(id=${materia.idMateria})}" class="btn btn-sm btn-danger">
+                        <i class="fas fa-trash"></i> Eliminar
+                      </a>
+                    </td>
+                  </tr>
+                  </tbody>
+                  <tfoot>
+                  <tr>
+                    <th>ID Materia</th>
+                    <th>Nombre</th>
+                    <th>Semestre</th>
+                    <th>ID Maestro</th>
+                    <th>Acciones</th>
+                  </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer class="main-footer">
+    <div class="float-right d-none d-sm-block">
+      <b>4CM1</b>
+    </div>
+    <strong>Creado por: Patricia de los Ángeles Villalpando Cortés y Liliana Reyes Rodríguez</strong>
+  </footer>
+
+</div>
+<script src="/plugins/jquery/jquery.min.js"></script>
+<script src="/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
+<script src="/plugins/datatables-responsive/js/dataTables.responsive.min.js"></script>
+<script src="/plugins/datatables-responsive/js/responsive.bootstrap4.min.js"></script>
+<script src="/plugins/datatables-buttons/js/dataTables.buttons.min.js"></script>
+<script src="/dist/js/adminlte.min.js"></script>
+
+<script>
+  $(function () {
+    $('#example2').DataTable({
+      "paging": true,
+      "lengthChange": false,
+      "searching": false,
+      "ordering": true,
+      "info": true,
+      "autoWidth": false,
+      "responsive": true,
+      "language": {
+        "url": "https://cdn.datatables.net/plug-ins/1.10.25/i18n/Spanish.json"
+      }
+    });
+  });
+</script>
+</body>
+</html>

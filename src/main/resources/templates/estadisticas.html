@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Estadísticas</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+    <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="dist/css/adminlte.min.css">
+</head>
+<body class="hold-transition layout-top-nav">
+<div class="wrapper">
+
+    <div class="content-wrapper">
+        <section class="content-header">
+            <div class="container-fluid">
+                <div class="row mb-2">
+                    <div class="col-sm-6"><h1>Estadísticas</h1></div>
+                    <div class="col-sm-6 text-right">
+                        <a th:href="@{/auth/}" class="btn btn-primary btn-sm"><i class="fas fa-home"></i> Inicio</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="user-panel mt-3 pb-3 mb-3 d-flex" th:if="${session.usuario != null}">
+            <div class="info">
+                <a href="#" class="d-block">
+                    <i class="fas fa-user mr-2"></i>
+                    <span th:text="${session.usuario.nombre}">Usuario Gp</span>
+                </a>
+            </div>
+        </div>
+
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-lg-3 col-6">
+                        <div class="small-box bg-info">
+                            <div class="inner">
+                                <h3 th:text="${totalMaestros}">0</h3>
+                                <p>Maestros Registrados</p>
+                            </div>
+                            <div class="icon"><i class="fas fa-user-tie"></i></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-6">
+                        <div class="small-box bg-success">
+                            <div class="inner">
+                                <h3 th:text="${totalMaterias}">0</h3>
+                                <p>Materias Registradas</p>
+                            </div>
+                            <div class="icon"><i class="fas fa-book"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-6">
+                        <div class="small-box bg-warning">
+                            <div class="inner">
+                                <h3 th:text="${totalUsuarios}">0</h3>
+                                <p>Usuarios del Sistema</p>
+                            </div>
+                            <div class="icon"><i class="fas fa-users"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-6">
+                        <div class="small-box bg-danger">
+                            <div class="inner">
+                                <h3 th:text="${promedio}">0</h3>
+                                <p>Promedio Materias por Maestro</p>
+                            </div>
+                            <div class="icon"><i class="fas fa-chart-line"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card card-info">
+                            <div class="card-header"><h3 class="card-title">Proporción</h3></div>
+                            <div class="card-body">
+                                <canvas id="donutChart" style="min-height: 250px; height: 250px;"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card card-success">
+                            <div class="card-header"><h3 class="card-title">Comparativa </h3></div>
+                            <div class="card-body">
+                                <canvas id="barChart" style="min-height: 250px; height: 250px;"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<script src="/plugins/jquery/jquery.min.js"></script>
+<script src="/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/plugins/chart.js/Chart.min.js"></script>
+<script src="/dist/js/adminlte.min.js"></script>
+
+<script th:inline="javascript">
+    $(function () {
+        var maestros = [[${totalMaestros}]];
+        var materias = [[${totalMaterias}]];
+
+
+        new Chart($('#donutChart').get(0).getContext('2d'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Maestros', 'Materias'],
+                datasets: [{ data: [maestros, materias], backgroundColor: ['#17a2b8', '#28a745'] }]
+            },
+            options: { maintainAspectRatio: false, responsive: true }
+        });
+
+
+        new Chart($('#barChart').get(0).getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: ['Conteo Total'],
+                datasets: [
+                    { label: 'Maestros', backgroundColor: '#17a2b8', data: [maestros] },
+                    { label: 'Materias', backgroundColor: '#28a745', data: [materias] }
+                ]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+    });
+</script>
+</body>
+</html>

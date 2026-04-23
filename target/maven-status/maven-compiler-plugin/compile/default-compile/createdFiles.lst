@@ -1,0 +1,16 @@
+com\upiiz\Practica2\Practica2Application.class
+com\upiiz\Practica2\services\MateriaService.class
+com\upiiz\Practica2\entities\UserEntity.class
+com\upiiz\Practica2\entities\MaestroEntity.class
+com\upiiz\Practica2\repositories\UserRepository.class
+com\upiiz\Practica2\controllers\MateriaController.class
+com\upiiz\Practica2\repositories\MateriaRepository.class
+com\upiiz\Practica2\controllers\HomeController.class
+com\upiiz\Practica2\controllers\MaestroController.class
+com\upiiz\Practica2\services\MaestroService.class
+com\upiiz\Practica2\repositories\MaestroRepository.class
+com\upiiz\Practica2\services\MateriaServiceImpl.class
+com\upiiz\Practica2\entities\MateriaEntity.class
+com\upiiz\Practica2\controllers\AuthController.class
+com\upiiz\Practica2\services\MaestroServiceImpl.class
+com\upiiz\Practica2\controllers\EstadisticasController.class
